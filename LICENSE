@@ -1,0 +1,526 @@
+# CONTRATO DE LICENÇA DE SOFTWARE PROPRIETÁRIO
+# Licença de Uso do EditePDF
+
+**VERSÃO 1.0 — [DD/MM/AAAA]**
+
+---
+
+## AVISO
+
+Este documento é um modelo redigido com base na estrutura de contratos de
+licenciamento de software comercial proprietário (o modelo de Microsoft
+Office 365 e o de Adobe Acrobat), ajustado à realidade de um aplicativo
+desktop de leitura de PDF.
+
+**Não substitui a revisão de um advogado.** Antes de distribuir o produto,
+submeta este texto à análise jurídica na sua jurisdição. Os marcadores entre
+colchetes `[...]` precisam ser preenchidos.
+
+---
+
+## 1. Definições
+
+**1.1 "Licenciante"** significa `[RAZÃO SOCIAL DO TITULAR]`, inscrita no CNPJ
+nº `[...]`, com sede em `[ENDEREÇO COMPLETO]`, e seus sucessores e cessionários
+licenciados.
+
+**1.2 "Software"** significa o programa de computador denominado **EditePDF**, versão `[X.Y.Z]`, incluindo seu código-fonte, código objeto, arquivos
+executáveis, bibliotecas de objetos, arquivos de recursos, ícones,
+interfaces, documentação e atualizações fornecidos pelo Licenciante.
+
+**1.3 "Licenciado"** significa a pessoa física ou jurídica que adquiriu uma
+licença de uso do Software mediante pagamento da licença de uso.
+
+**1.4 "Computador"** significa o equipamento de processamento em que o
+Software é instalado e executado pelo Licenciado.
+
+**1.5 "Documentos"** significa quaisquer arquivos PDF abertos, visualizados,
+buscados, impressos ou extraídos pelo Licenciado utilizando o Software.
+
+**1.6 "Uso Autorizado"** significa a instalação e execução do Software em um
+único Computador, de acordo com os termos desta Licença.
+
+---
+
+## 2. Titularidade e Propriedade Intelectual
+
+**2.1** O Software, integralmente — incluindo seu código-fonte, arquitetura,
+estrutura, algoritmos, interfaces, elementos visuais, textos de interface,
+nomes, marcas, logotipos e demais materiais correlatos — é e permanece
+propriedade exclusiva do Licenciante.
+
+**2.2** O Software é **software proprietário** e está protegido pelas leis de
+propriedade intelectual e de direitos autorais aplicáveis, tanto nacionais
+quanto internacionais. Todos os direitos não expressamente concedidos nesta
+Licença permanecem reservados ao Licenciante.
+
+**2.3** Nenhuma disposição desta Licença deve ser interpretada como cessão de
+qualquer titularidade sobre o Software, sua marca, seu nome comercial ou seus
+ativos de propriedade intelectual.
+
+**2.4** O Software contém componentes de terceiros sob licenças livres,
+conforme discriminado na **Cláusula 8** e no **Anexo I**. Tais componentes
+pertencem aos respectivos titulares e não são objeto de cessão.
+
+---
+
+## 3. Concessão de Licença
+
+**3.1** Mediante o pagamento integral da licença de uso e a observância
+integral desta Licença, o Licenciante concede ao Licenciado uma licença
+**limitada, não exclusiva, intransferível, não sublicenciável e revogável**
+para executar o Software exclusivamente para o Uso Autorizado.
+
+**3.2** A licença concedida é pessoal ao Licenciado e não pode ser transferida,
+cedida, locada, sublocada, arrendada, revendida, emprestada ou disponibilizada
+a terceiros sem autorização prévia e por escrito do Licenciante.
+
+**3.3** **O Licenciado não recebe nenhum direito de alterar, modificar,
+traduzir, adaptar, criar obra derivada, descompilar, desmontar ou
+reengenear** o Software, exceto nas hipóteses legais imperativas e somente
+na extensão em que a legislação aplicável impede a exclusão de tal direito.
+
+**3.4** A licença não é transferível em caso de sucessão empresarial. Em caso
+de fusão, incorporação, alienação do negócio ou mudança de controle, o
+Licenciado deverá obter nova licença junto ao Licenciante.
+
+---
+
+## 4. Uso Autorizado
+
+**4.1** O Licenciado pode:
+
+&nbsp;&nbsp;&nbsp;&nbsp;a) instalar o Software em seu Computador;
+&nbsp;&nbsp;&nbsp;&nbsp;b) executar o Software para abrir, visualizar, navegar,
+   buscar, selecionar e copiar texto de seus Documentos;
+&nbsp;&nbsp;&nbsp;&nbsp;c) fazer uma (1) cópia do Software para fins de backup
+   ou arquivo, mantendo intactos todos os avisos de propriedade;
+&nbsp;&nbsp;&nbsp;&nbsp;d) imprimir o conteúdo dos Documentos, se o Software
+   vier a oferecer essa função em versões futuras.
+
+**4.2** Uma cópia de segurança não pode ser executada simultaneamente à
+cópia principal.
+
+**4.3** O Licenciado pode desinstalar o Software a qualquer momento, desde
+que mantenha uma cópia do arquivo de licença e dos avisos.
+
+---
+
+## 5. Restrições
+
+**5.1** É **expressamente proibido**, sem autorização prévia e por escrito do
+Licenciante:
+
+&nbsp;&nbsp;&nbsp;&nbsp;a) distribuir, publicar, transmitir, vender ou
+   de qualquer outra forma disponibilizar o Software a terceiros, gratuita ou
+   onerosamente, inclusive em repositórios públicos, redes de compartilhamento
+   de arquivos, repositórios externos ou "mirrors";
+
+&nbsp;&nbsp;&nbsp;&nbsp;b) vender, revender, alugar, sublocar, licenciar,
+   incluir em pacotes de valor agregado ou incorporar o Software a outros
+   produtos, salvo como previsto na Cláusula 3.3;
+
+&nbsp;&nbsp;&nbsp;&nbsp;c) **realizar engenharia reversa, descompilar,
+   desmontar, traduzir, criar obras derivadas ou de qualquer forma tentar
+   obter o código-fonte do Software**, por meios técnicos ou de terceiros,
+   exceto nas hipóteses da Cláusula 3.3;
+
+&nbsp;&nbsp;&nbsp;&nbsp;d) **utilizar o Software, ou qualquer parte dele,
+   para desenvolver, criar, treinar ou melhorar qualquer produto, serviço ou
+   tecnologia que seja concorrente ou substitua o Software ou suas
+   funcionalidades**, conforme o precedente seguido por grandes fabricantes
+   de software proprietário;
+
+&nbsp;&nbsp;&nbsp;&nbsp;e) remover, suprimir, alterar ou de qualquer forma modificar os avisos
+   de copyright, as marcas registradas, as notificações de licença
+   ou os componentes de terceiros constantes do Software;
+
+&nbsp;&nbsp;&nbsp;&nbsp;f) sublicenciar, emprestar ou permitir o uso do Software por
+   qualquer entidade que não seja o Licenciado;
+
+&nbsp;&nbsp;&nbsp;&nbsp;g) contornar, desabilitar ou burlar qualquer mecanismo de
+   proteção, licenciamento, verificação, ativação ou limitação de uso do
+   Software, incluindo chaves de licença, chamadas de ativação e verificações
+   de integridade;
+
+&nbsp;&nbsp;&nbsp;&nbsp;h) utilizar o Software para praticar atividades ilícitas ou
+   que violem a legislação aplicável, incluindo violação de direitos
+   autorais de terceiros.
+
+**5.2** A violação de qualquer item da Cláusula 5 constitui infração
+substancial deste contrato.
+
+---
+
+## 6. Período de Avaliação
+
+**6.1** O Licenciante pode disponibilizar uma versão de avaliação do Software
+por período limitado e gratuito de `[30]` dias, para fins de teste e
+avaliação.
+
+**6.2** Durante o período de avaliação, todas as restrições da Cláusula 5
+permanecem integralmente aplicáveis.
+
+**6.3** Decorrido o período de avaliação sem aquisição de licença, o uso do
+Software deverá ser interrompido e o Software desinstalado.
+
+---
+
+## 7. Cobrança, Prazo e Renovação
+
+**7.1** O Licenciado adquire uma licença mediante pagamento único de
+`[R$ 000,00]` ou mediante assinatura de `[PERÍODO]` pelo valor de
+`[R$ 000,00]`, conforme a modalidade escolhida.
+
+**7.2** O Licenciante pode oferecer renovações,iscountos, preços
+educacionais, preços para organizações e versões gratuitas com
+funcionalidades reduzidas, conforme condições comunicadas na página de
+compra.
+
+**7.3** A licença concedida é vitalícia, salvo indicação expressa em sentido
+contrário no momento da compra.
+
+---
+
+## 8. Componentes de Terceiros e Software Livre
+
+**8.1** O Software inclui componentes de terceiros sob licenças livres e de
+código aberto. Esses componentes são utilizados de forma compatível e
+independente da titularidade do Software.
+
+**8.2** O uso, a reprodução e a redistribuição desses componentes são
+regidos exclusivamente pelas respectivas licenças, cujas cópias
+íntegras acompanham o Software na pasta `licenses/` do diretório de
+instalação.
+
+**8.3** **Nenhuma disposição desta Licença deve ser interpretada como
+aplicando-se a esses componentes.** Onde houver conflito entre esta Licença e
+a licença de um componente de terceiros, **prevalece a licença do componente
+de terceiros** quanto a ele.
+
+**8.4** O Licenciante declara que os componentes de terceiros utilizados
+são licenciados sob termos que **permitem seu uso em produto comercial
+proprietário**, sem exigência de divulgação do código-fonte do Software e sem
+pagamento de royalties ao titular de cada componente.
+
+**8.5** A identificação completa dos componentes de terceiros, de suas
+licenças e de seus avisos de copyright consta no **Anexo I**, que é parte
+integrante desta Licença.
+
+---
+
+## 9. Garantias — Isenção
+
+**9.1** O SOFTWARE É FORNECIDO **"NO ESTADO EM QUE SE ENCONTRA" ("AS IS")**,
+**SEM GARANTIA DE QUALQUER ESPÉCIE**, expressa ou implícita, incluindo, sem
+se limitar a:
+
+&nbsp;&nbsp;&nbsp;&nbsp;a) garantia de MERCHANTABILITY (comercialidade);
+&nbsp;&nbsp;&nbsp;&nbsp;b) garantia de ADEQUAÇÃO A UMA FINALIDADE ESPECÍFICA;
+&nbsp;&nbsp;&nbsp;&nbsp;c) garantia de QUE O SOFTWARE ESTÁ LIVRE DE VÍRUS,
+   MALWARE, CAVALOS DE TROIA OU OUTRO CÓDIGO MALICIOSO;
+&nbsp;&nbsp;&nbsp;&nbsp;d) garantia de ININTERRUPTIBILIDADE OU AUSÊNCIA DE ERROS;
+&nbsp;&nbsp;&nbsp;&nbsp;e) garantia de INEXISTÊNCIA DE DANO A DADOS OU
+   PERDIDA DE DADOS.
+
+**9.2** Esta isenção aplica-se igualmente aos componentes de terceiros
+mencionados na Cláusula 8, que são distribuídos "sem quaisquer declarações ou
+garantias expressas ou implícitas".
+
+**9.3** O Licenciante não garante que o Software seja adequado às
+necessidades específicas do Licenciado, nem que os resultados por ele obtidos
+sejam corretos ou completos.
+
+**9.4** O Software é um **visualizador de documentos**. O Licenciado é o
+único responsável pela adequação dos Documentos que abre e por verificar o
+conteúdo por ele apresentado.
+
+---
+
+## 10. Limitação de Responsabilidade
+
+**10.1** Na máxima extensão permitida pela legislação aplicável, o
+Licenciante **não será responsável** por quaisquer danos diretos, indiretos,
+incidentais, especiais, consequentes, penitenciais ou exemplativos
+(independentemente da teoria jurídica invocada), decorrentes do uso,
+impossibilidade de uso ou de defeitos do Software, incluindo, sem se limitar a:
+
+&nbsp;&nbsp;&nbsp;&nbsp;a) perda de dados, corrupção de arquivos ou perda
+   de Documentos;
+&nbsp;&nbsp;&nbsp;&nbsp;b) perda de receita, lucros, faturamento ou negócio;
+&nbsp;&nbsp;&nbsp;&nbsp;c) interrupção do negócio ou perda de oportunidades;
+&nbsp;&nbsp;&nbsp;&nbsp;d) danos decorrentes de acesso não autorizado a
+   sistemas ou programas do Licenciado.
+
+**10.2** **Limitation global**: a responsabilidade total acumulada do
+Licenciante, em qualquer hipótese, fica limitada ao valor efetivamente pago
+pelo Licenciado pelo Software nos **doze (12) meses** anteriores ao evento
+que originou a demanda.
+
+**10.3** As limitações desta Cláusula aplicar-se-ão mesmo que o Licenciado
+tenha sido advisado da possibilidade de tais danos.
+
+---
+
+## 11. Indenização
+
+**11.1** O Licenciado concorda em indenizar, defender e manter indene o
+Licenciante, seus sócios, administradores e empregados, de e contra
+qualquer reclamação, demanda, perda ou despesa (incluindo honorários
+advocatícios), decorrente de:
+
+&nbsp;&nbsp;&nbsp;&nbsp;a) violação, pelo Licenciado, de qualquer cláusula desta
+   Licença;
+&nbsp;&nbsp;&nbsp;&nbsp;b) utilização do Software de forma que infrinja direitos
+   de terceiros, inclusive direitos autorais.
+
+**11.2** Esta obrigação não se aplica na medida em que a demanda
+resultante decorra de culpa exclusiva do Licenciante.
+
+---
+
+## 12. Privacidade e Dados do Licenciado
+
+**12.1** **O Software não coleta dados pessoais, nem transmite telemetria
+ou informação a servidores externos.** Todo o processamento ocorre
+localmente, no Computador do Licenciado.
+
+**12.2** As configurações do programa (janela, zoom, lista de arquivos
+recentes e preferências) são gravadas **exclusivamente no computador do
+Licenciado** e não são transmitidas a terceiros.
+
+**12.3** Os **Documentos** são de exclusiva responsabilidade do Licenciado.
+O Software não os envia a servidores nem os disponibiliza a terceiros. O
+Licenciado deve garantir que possui os direitos necessários sobre os
+Documentos que abre e utiliza.
+
+**12.4** Eventuais atualizações futuras que impliquem coleta de dados
+serão objeto de aviso específico e, quando exigível, de consentimento
+prévio e destacado.
+
+---
+
+## 13. Termo e Rescisão
+
+**13.1** Esta Licença vigorará por prazo indeterminado, enquanto não
+rescindida.
+
+**13.2** O Licenciante poderá rescindir esta Licença, com efeito imediato e
+sem necessidade de aviso prévio, em caso de violação de qualquer cláusula
+desta Licença, incluindo as restrições da Cláusula 5.
+
+**13.3** Na rescisão, por qualquer título:
+
+&nbsp;&nbsp;&nbsp;&nbsp;a) o direito de uso concedido termina imediatamente;
+&nbsp;&nbsp;&nbsp;&nbsp;b) o Licenciado deverá desinstalar e destruir todas as
+   cópias do Software sob seu controle;
+&nbsp;&nbsp;&nbsp;&nbsp;c) os valores eventualmente pagos não serão restituídos;
+&nbsp;&nbsp;&nbsp;&nbsp;d) as obrigações de natureza permanente, especialmente as
+   Cláusulas 5, 9, 10, 11 e 12, sobreviverão à rescisão.
+
+---
+
+## 14. Atualizações e Suporte
+
+**14.1** O Licenciante poderá disponibilizar correções, melhorias e versões
+novas do Software, a seu exclusivo critério, sem obrigação de fornecê-las.
+
+**14.2** O alcance do suporte técnico, se contratado, será o especificado na
+proposta comercial ou na `[POLÍTICA DE SUPORTE]`.
+
+**14.3** Suporte adicional mediante cobrança pelos serviços de
+`[TERMOS DE SUPORTE]`.
+
+---
+
+## 15. Marcas Comerciais
+
+**15.1** Esta Licença não concede ao Licenciado direito de usar, registrar ou
+empregar marca, nome comercial, logotipo ou nome de produto do
+Licenciante, exceto para fins de identificação legítima do Software.
+
+**15.2** O Licenciado concorda em não fazer referência ao Licenciante ou ao
+Software em material publicitário, comunicados à imprensa ou declarações
+comparativas, sem autorização prévia e por escrito.
+
+---
+
+## 16. Conformidade de Exportação
+
+**16.1** O Licenciado concorda em não exportar, reexportar ou disponibilizar o
+Software em desacordo com as leis de controle de exportação aplicáveis,
+incluindo, quando aplicável, a legislação brasileira de controle de comércio
+internacional e os regulamentos dos Estados Unidos da América.
+
+**16.2** O Licenciado declara estar sediado em país que
+permita a aquisição do Software.
+
+---
+
+## 17. Disposições Gerais
+
+**17.1 Lei aplicável.** Esta Licença é regida e interpretada conforme as
+leis da `[REPUBLICA FEDERATIVA DO BRASIL]`, sem considerar suas regras de
+conflito de leis.
+
+**17.2 Foro.** Fica eleito o foro da comarca de `[CIDADE/ESTADO]` para
+resolver quaisquer controvérsias decorrentes desta Licença.
+
+**17.3 Inteiro acordo.** Esta Licença constitui o inteiro acordo entre as
+partes com relação ao seu objeto, substituindo quaisquer acordos,
+entendimentos ou declarações anteriores, escritas ou verbais.
+
+**17.4 Severabilidade.** Se qualquer disposição desta Licença for considerada
+inválida ou inaplicável, as demais disposições permanecerão válidas e
+eficazes, devendo a disposição inválida ser substituída por outra de efeito
+econômico mais próximo possível.
+
+**17.5 Alterações.** O Licenciante poderá modificar esta Licença a qualquer
+momento. As alterações aplicam-se apenas às licenças emitidas após sua
+publicação, e serão comunicadas ao Licenciado por meio da página do produto ou
+do aplicativo.
+
+**17.6 Não renúncia.** A omissão ou tolerância do Licenciante quanto ao
+descumprimento de qualquer cláusula não constitui renúncia ao direito de
+exigi-la posteriormente.
+
+**17.7 Idioma.** Esta Licença é redigida em `[PORTUGUÊS]`. Em caso de
+divergência de interpretação entre versões em idiomas distintos, prevalecerá
+`[INDICAR O IDIOMA]`.
+
+**17.8 Prova digital.** Esta Licença aceita em formato eletrônico tem a mesma
+validade que a forma assinada manuscritamente.
+
+**17.9 Comunicações.** Comunicações relativas ao Software serão enviadas por
+e-mail ao endereço cadastrado pelo Licenciado no momento da compra ou ao
+endereço indicado no painel de conta, quando aplicável.
+
+---
+
+## 18. Assinatura e Aceite
+
+**18.1** O uso do Software após a exibição e o aceite dos termos de licença
+constitui concordância integral com esta Licença.
+
+**18.2** Declaração de Aceite:
+
+&nbsp;&nbsp;&nbsp;&nbsp;"Li e compreendo integralmente os termos desta Licença de
+Uso do Software Proprietário, incluindo as restrições da Cláusula 5, a
+isenção de garantias da Cláusula 9 e a limitação de responsabilidade da
+Cláusula 10. Concordo em utilizar o Software exclusivamente conforme os
+termos aqui estabelecidos."
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nome: `[NOME COMPLETO]`
+&nbsp;&nbsp;&nbsp;&nbsp;Empresa: `[RAZÃO SOCIAL]`
+&nbsp;&nbsp;&nbsp;&nbsp;Data: `[DD/MM/AAAA]`
+&nbsp;&nbsp;&nbsp;&nbsp;Assinatura: `_______________________________`
+
+---
+---
+
+# ANEXO I — AVISOS DE COMPONENTES DE TERCEIROS
+
+O Software contém os componentes de terceiros abaixo, utilizados sob as
+licenças indicadas. As cópias integrais das respectivas licenças estão na
+pasta `licenses/` do diretório de instalação do Software.
+
+Este Anexo não limita, altera ou substitui os termos das respectivas licenças.
+
+---
+
+## 1. pypdfium2 e PDFium
+
+**Componente:** pypdfium2 5.13.0 e o motor PDFium que ele empacota
+**Licença:** BSD-3-Clause OU Apache-2.0
+**Copyright:** Copyright (c) 2026 geisserml; pypdfium2-team
+**Fonte:** https://github.com/pypdfium2-team/pypdfium2
+**PDFium:** Copyright (c) 2022–present PDFium developers
+
+PDFium é o motor de PDF do projeto Chromium. A distribuição binária inclui
+ainda componentes de terceiros governados por licenças próprias, conforme
+declarado no arquivo `LICENSE` do Chromium e na pasta
+`BUILD_LICENSES/` da distribuição de origem do pypdfium2.
+
+---
+
+## 2. Pillow
+
+**Componente:** Pillow 12.3.0
+**Licença:** MIT-CMU
+**Copyright:**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Copyright (c) 1997–2011 by Secret Labs AB
+&nbsp;&nbsp;&nbsp;&nbsp;Copyright (c) 1995–2011 by Fredrik Lundh and contributors
+&nbsp;&nbsp;&nbsp;&nbsp;Copyright (c) 2010 by Jeffrey 'Alex' Clark and contributors
+
+A distribuição do Pillow inclui ainda bibliotecas de terceiros — entre elas
+Brotli, FreeType, HarfBuzz, LCMS2, libavif, libjpeg-turbo, libpng, libwebp,
+OpenJPEG, libtiff, XZ e zlib-ng — sob as licenças discriminadas no arquivo
+`LICENSE` que acompanha o Pillow.
+
+**Atenção — cláusula de publicidade do FreeType:** o FreeType 2 é utilizado
+sob a FreeType License (FTL), similar à BSD **com cláusula de publicidade**,
+que exige citar explicitamente o projeto FreeType na documentação do produto.
+O reconhecimento correspondente consta da seção **Créditos e Reconhecimentos**
+deste Anexo.
+
+---
+
+## 3. Python
+
+**Componente:** Python 3 (interpretador e biblioteca padrão, incluindo
+`tkinter`)
+**Licença:** Python Software Foundation License, versão 2
+**Copyright:** Copyright (c) 2001 Python Software Foundation; All Rights
+Reserved.
+
+---
+
+## 4. Tcl/Tk
+
+**Componente:** Tcl/Tk (invocado por `tkinter`)
+**Licença:** Tcl/Tk License (estilo BSD)
+**Copyright:** Copyrighted by the Regents of the University of California,
+Sun Microsystems, Inc., Scriptics Corporation, ActiveState Corporation and
+other parties.
+
+Esta licença exige que o texto dos termos (`license.terms`) seja incluído
+**literalmente** em qualquer distribuição. O arquivo está disponível em
+`licenses/tcl-license.terms`.
+
+---
+
+## 5. Nenhum componente copyleft
+
+O Software **não** utiliza PyMuPDF, MuPDF nem qualquer biblioteca sob licença
+copyleft (GPL, AGPL, LGPL, MPL). Nenhuma dependência é usada apenas em
+desenvolvimento: todo o código distribuído com o Software provém das licenças
+permissivas das seções 1 a 4.
+
+---
+
+## CRÉDITOS E RECONHECIMENTOS
+
+O Software reconhece publicamente os seguintes projetos de software livre,
+por meio dos quais foi construído:
+
+&nbsp;&nbsp;&nbsp;&nbsp;• **PDFium** — motor de renderização de PDF, desenvolvido
+   pelo projeto Chromium. Copyright (c) 2022–present PDFium developers.
+&nbsp;&nbsp;&nbsp;&nbsp;• **FreeType** — motor de renderização de fontes.
+   Copyright (c) 2001–2025 by David Turner and contributors. Este produto
+   inclui o FreeType, utilizado sob a FreeType License.
+&nbsp;&nbsp;&nbsp;&nbsp;• **Python** — linguagem e biblioteca padrão.
+   Copyright (c) 2001 Python Software Foundation.
+&nbsp;&nbsp;&nbsp;&nbsp;• **Tkinter / Tcl-Tk** — conjunto de widgets.
+   Copyrighted by the Regents of the University of California, Sun
+   Microsystems, Inc., Scriptics Corporation e outros.
+&nbsp;&nbsp;&nbsp;&nbsp;• **Pillow** — biblioteca de manipulação de imagens.
+   Copyright (c) 2010 by Jeffrey 'Alex' Clark and contributors.
+
+O Software é construído com o pypdfium2, uma interface para PDFium escrita em
+Python. Copyright (c) 2026 geisserml; pypdfium2-team.
+
+---
+
+*Este Contrato de Licença é propriedade exclusiva do Licenciante e é destinado
+exclusivamente ao uso por seus titulares autorizados.*

@@ -1,0 +1,59 @@
+veredicto_camera.txt — Plano de separação das operações de câmera/QR
+Status: AGUARDANDO APROVAÇÃO (nada implementado ainda).
+
+Pipeline: Captura → Decodificação → Interpretação → Entrega
+Orquestração: PipelineLeituraQR (Facade + Chain of Responsibility), com
+contratos explícitos e erros como dados — nunca exceções atravessando threads.
+
+1. Captura de imagem
+   Contrato: Quadro(ndarray/bytes, origem) ou ErroCaptura.
+   FonteCamera adapta LeitorCamera, mantendo thread daemon, fila maxsize=2
+   com load-shedding, proximo() não-bloqueante, consumir_erro() e zero
+   callback cross-thread.
+   FonteArquivo valida o teto de 20 MB e usa filedialog.
+   Lazy Loading de cv2 somente no adapter que precisa.
+
+2. Decodificação de QR
+   Contrato: Quadro → list[str] (cada texto truncado em 8192 chars).
+   Chain of Responsibility unificada:
+     ZxingHandler → OpenCVHandler → FimDaCadeia(RuntimeError).
+   Reaproveita opentopt/qr.py, eliminando a duplicação entre _ler_camera
+   (gui.py) e read_texts (qr.py).
+   Lazy import de zxingcpp, Pillow e cv2.
+
+3. Interpretação da URI
+   Contrato: texto → Account ou ValueError em PT-BR.
+   Chain of Responsibility:
+     OtpauthUriHandler (parse_uri) → Base32Handler (from_secret) →
+     RejeicaoHandler; teto de 8192 caracteres.
+   Account (Value Object) e o núcleo opentopt/totp.py permanecem intactos.
+
+4. Entrega do resultado para a aplicação
+   Contrato: ResultadoLeitura(account?, erro?, origem).
+   EntregadorResultado via Observer, agendando sempre na thread Tk
+   (root.after(0, ...)) para thread-safety.
+   Dispara _anunciar_entrada → RepositorioContas → CartaoConta; para câmera,
+   desliga a captura e aplica debounce de 1,5 s + dedupe por texto no
+   orquestrador.
+
+Regras obrigatórias — cumprimento transversal
+---------------------------------------------
+- SOLID: SRP por estágio; DIP via Protocols injetados; OCP para novos
+  handlers; ISP em contratos de 1–3 métodos; LSP via dubles de teste.
+- Lazy Loading: ctypes.WinDLL em _ambiente() (cofre) mantido; cv2, zxingcpp,
+  PIL.ImageTk e filedialog carregados só no adapter que precisa, nunca no
+  startup da GUI.
+- Chain of Responsibility: decodificação (zxing → OpenCV) + interpretação
+  (URI → Base32 → rejeição), com successor configurável por injeção.
+- Design patterns: Value Object (Account), Strategy (ALGORITHMS), Template
+  Method / push-pull (câmera), Bounded Queue + Load Shedding, Observer
+  (eventos para a UI), Facade (PipelineLeituraQR), Adapter (FonteCamera,
+  FonteArquivo), Composition Root (app.py).
+
+Garantias preservadas
+---------------------
+- RF-03 / RNF-01: captura em thread independente, fila limitada a 2, RAM
+  constante, parar() idempotente.
+- RNF-02 / RNF-03: erro de subsistema degrada avisando, sem derrubar a janela;
+  tetos anti-DoS (20 MB imagem, 8192 texto/URI, 512 segredo).
+- Testes existentes (test_camera.py 12, test_gui.py 27) seguem como gate.

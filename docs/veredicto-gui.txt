@@ -1,0 +1,72 @@
+veredicto-gui.txt — Plano de reorganização da UI (opentopt/gui.py)
+Status: AGUARDANDO APROVAÇÃO (nada implementado ainda).
+
+Diagnóstico do acoplamento atual
+--------------------------------
+OpenTOTPApp detém conta, contas, cofre, camera, _sonda, _timer, _ultimo_texto,
+_mostrar_codigo e _falhas. O _tick chama _atualizar() e _ler_camera(), e
+_ler_camera() faz decodificação + parse_uri + desligar câmera + gravar no cofre
++ anunciar, tudo no mesmo método. A view conhece domínio, persistência e
+dispositivo de captura.
+
+Estrutura-alvo (composição de serviços + views passivas)
+--------------------------------------------------------
+opentopt/
+├── tema.py            # tokens: cores semânticas, escala tipográfica, espaçamento
+├── servicos/
+│   ├── codigo.py      # GERAÇÃO E ATUALIZAÇÃO DE CÓDIGOS
+│   │                  #   CodigoService.snapshot(conta) -> Snapshot(code, exibido,
+│   │                  #       restante, urgente, cor, meta)
+│   ├── contas.py      # GERENCIAMENTO DE CONTAS
+│   │                  #   RepositorioContas (cofre + catálogo + filtro +
+│   │                  #       adicionar/atualizar/remover com rollback)
+│   ├── entrada.py     # Interpretação de texto colado (URI → Base32 → erro)
+│   └── leitura_qr.py  # Pipeline de leitura de QR (ver veredicto_camera.txt)
+├── ui/
+│   ├── anel.py        # AnelProgresso: recebe Snapshot, sem importar totp
+│   ├── preview.py     # PreviewCamera: recebe quadro/mensagem
+│   ├── cartao.py      # CartaoConta: renderiza Snapshot + comandos
+│   │                  #   (copiar, olho, segredo, limpar)
+│   ├── abas.py        # AbaCamera / AbaColar / AbaContas: só widgets + comandos
+│   └── app.py         # OpenTOTPApp = Composition Root + after(50) +
+│                      #   atalhos + eventos
+└── gui.py             # fachada de compatibilidade reexportando a API pública
+
+Mapeamento SOLID e padrões
+--------------------------
+- SRP: cada serviço tem uma única razão para mudar; Tk só aparece em ui/.
+- DIP / ISP: app.py recebe CodigoService, RepositorioContas, PipelineLeituraQR
+  e FonteCamera por construtor via Protocols mínimos (snapshot,
+  carregar/salvar, processar, proximo/consumir_erro/parar). Nenhuma view
+  importa cofre, totp, cv2 ou zxingcpp.
+- OCP: novas fontes de entrada ou decodificadores entram por injeção, sem
+  tocar no tick.
+- LSP: dubles nos testes substituem qualquer serviço sem condicionais de tipo.
+- Observer: RepositorioContas e PipelineLeituraQR emitem on_contas_mudou /
+  on_resultado, sempre despachados na thread Tk (root.after(0, ...)).
+- Facade + Composition Root: app.py vira ~120 linhas de ligação; gui.py mantém
+  a API atual (OpenTOTPApp, AnelProgresso, PreviewCamera, formatar_digitos,
+  formatar_segredo, AVISO_SEGUNDOS) para os 27 testes existentes.
+
+Regras obrigatórias preservadas
+-------------------------------
+- Lazy Loading: ctypes.WinDLL em _ambiente() (cofre) mantido; cv2, zxingcpp,
+  PIL.ImageTk e filedialog carregados só no adapter que precisa, nunca no
+  startup da GUI.
+- Chain of Responsibility: decodificação (zxing → OpenCV) e interpretação de
+  entrada (URI → Base32 → rejeição), com successor configurável por injeção.
+- Design patterns: Value Object (Account), Strategy (ALGORITHMS), Template
+  Method / push-pull (câmera), Bounded Queue + Load Shedding, Observer
+  (eventos para a UI), Facade (PipelineLeituraQR), Adapter (FonteCamera,
+  FonteArquivo), Composition Root (app.py).
+
+Fases de execução (88 testes verdes como gate a cada fase)
+----------------------------------------------------------
+1. Extrair tema.py e widgets puros (AnelProgresso, PreviewCamera).
+2. Extrair CodigoService: _atualizar vira snapshot = servico.snapshot(conta)
+   → cartao.renderizar(snapshot).
+3. Extrair RepositorioContas: remove self.cofre / self.contas da view.
+4. Extrair ServicoEntrada + PipelineLeituraQR: remove parse_uri, zxingcpp,
+   cv2 e filedialog da app.
+5. Enxugar app.py, adicionar testes unitários por serviço e manter fachada
+   de compatibilidade em gui.py.

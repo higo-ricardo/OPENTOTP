@@ -1,0 +1,7 @@
+# Leitura de QR Code em imagem.
+# O nucleo TOTP (opentopt/totp.py) usa apenas a biblioteca padrao.
+zxing-cpp>=2.2
+Pillow>=10.0
+
+# Opcional: usado apenas como reserva se o zxing-cpp nao conseguir ler a imagem.
+opencv-python>=4.8

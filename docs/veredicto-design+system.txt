@@ -1,0 +1,22 @@
+veredicto-design+system.txt
+
+base visual coerente e funcional, mas ainda é uma paleta de constantes, não um design system formal. Pontos fortes: hierarquia clara (cartão + 3 abas + status), anel com urgência ≤5 s, código oculto por padrão (•), feedback ≤1 tick, takefocus=False em canvas não-interativos, layout responsivo com histerese de 40 px.
+
+Contraste WCAG 2.1 medido:
+
+Par	Razão	Status
+TEXTO #2c3e50 / FUNDO #f5f6f8 · CARD #fff	10,16:1 · 10,98:1	✅ AAA
+TEXTO_SUAVE #5d6d7e / FUNDO · CARD	4,91:1 · 5,31:1	✅ AA
+ALERTA #c0392b / FUNDO · CARD	5,03:1 · 5,44:1	✅ AA
+DESTAQUE #2e86c1 / FUNDO · CARD	3,67:1 · 3,97:1	⚠️ OK para o anel/dígitos grandes (≥3:1), reprova AA para texto normal
+TEXTO_SUAVE #5d6d7e / CAMERA_FUNDO #101418	3,48:1	❌ reprova AA nas mensagens do preview
+BORDA #dfe4e8 / CARD #fff	1,28:1	delimitação fraca do cartão sobre FUNDO (~1,09:1)
+
+Lacunas priorizadas:
+
+Tokens sem camada semântica: cores espalhadas em constantes de módulo + hex literal em _montar_estilos (#1f6a9c) + hex hardcoded nos testes. Falta tema.py com tokens primitivos → semânticos (success, warning, on_surface, on_camera).
+Dois ajustes de contraste: usar #1f6a9c (5,83:1) para texto normal em azul e cor clara (~#b8c4d0) para texto sobre CAMERA_FUNDO.
+Tipografia: escala fixa (16/14/10/9/8 pt), sem escala nomeada nem DPI awareness; o hint de 8 pt fica abaixo do recomendado; AnelProgresso._font_que_cabe mede sempre com a fonte-base (_medida), não com o tamanho reduzido — risco de estouro em contas de 10 dígitos.
+Estados de interação: não há mapa padronizado de hover/active/focus/disabled no ttk.Style; só o botão de copiar tem feedback próprio.
+Acessibilidade: urgência usa cor + texto (renova em Xs) ✅, atalhos e Tab controlados ✅; faltam mnemonics/underline, foco visível customizado e testes automatizados de contraste.
+Acoplamento estrutural: OpenTOTPApp (~944 linhas) acumula timer, cofre, câmera, decodificação, parsing, clipboard e geometria — o que motivou o plano abaixo.
