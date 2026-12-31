@@ -35,13 +35,16 @@ OpenTOTP/
 │   ├── __init__.py       # API pública: Account, parse_uri,
 │   │                     #   from_secret, generate_totp (7 linhas)
 │   ├── totp.py           # núcleo RFC 4226/6238, só stdlib (244 linhas)
-│   ├── qr.py             # QR em imagem: zxing-cpp + OpenCV (130 linhas)
-│   ├── camera.py         # webcam em thread + fila (220 linhas)
+│   ├── qr.py             # Quadro/ErroCaptura + cadeia zxing-cpp → OpenCV
+│   ├── camera.py         # webcam em thread + fila, estado sincronizado
+│   ├── leitura_qr.py     # pipeline captura → QR → interpretação → entrega
 │   ├── cofre.py          # persistência DPAPI, binário próprio
 │   ├── cli.py            # argparse: imagem/URL/secret, --watch
 │   └── gui.py            # Tkinter: cartão + 3 abas + olho + busca
-├── test_totp.py  (18) · test_cofre.py (31)
-├── test_camera.py (12) · test_gui.py (27)
+├── tests/
+│   ├── test_totp.py (18) · test_cofre.py (31)
+│   ├── test_camera.py (12) · test_gui.py (27)
+│   └── test_leitura_qr.py (9)
 └── .gitignore
 ```
 
@@ -53,9 +56,10 @@ importa `gui`/`cli` (sem ciclo).
 ## 2. Arquitetura e fluxo de dados
 
 ```
-QR/imagem ──qr.py──▶ texto otpauth:// ──totp.parse_uri──▶ Account (frozen)
-Colar   ──gui._colado──▶ parse_uri / from_secret ──▶ Account
-Câmera  ──thread+numpy──▶ zxingcpp.read_barcodes ──▶ _anunciar ──▶ Account
+Captura ──Quadro/ErroCaptura──▶ ZxingHandler → OpenCVHandler → FimDaCadeia
+  ──▶ OtpauthUriHandler → Base32Handler → RejeicaoHandler ──▶ Account
+  ──▶ ResultadoLeitura ──▶ EntregadorResultado ──▶ _anunciar_entrada
+Colar / imagem usam as mesmas cadeias de interpretação e decodificação.
 Account ──cofre.salvar──▶ JSON+DPAPI→.dat (DPAPI = conta+ máquina Win)
 Account.code() = hotp(key, time//period) [RFC 6238 sobre RFC 4226]
 GUI tick 50 ms: _atualizar (anel) + _ler_camera (debounce 1,5 s)
@@ -86,8 +90,13 @@ Segredos em Base32 canônico (== formato da URI e de "Ver segredo").
 - **Hierarquia de exceções de domínio** — `ErroDoCofre` →
   `PlataformaIncompativel` / `CofreAlterado` / `CofreInacessivel`
   (`cofre.py`); chamadores tratam num só `except`.
-- **Chain of Responsibility (fallback)** — `qr.read_texts`:
-  zxing-cpp → OpenCV → `RuntimeError` só se ambos falharem.
+- **Chain of Responsibility (decodificação e interpretação)** — `qr.py`
+  (`ZxingHandler → OpenCVHandler → FimDaCadeia`) e `leitura_qr.py`
+  (`OtpauthUriHandler → Base32Handler → RejeicaoHandler`), ambas
+  configuráveis por injeção do sucessor.
+- **Facade + Adapter + Observer** — `PipelineLeituraQR` orquestra
+  `FonteCamera`/`FonteArquivo`, cadeias e `EntregadorResultado`
+  (`root.after(0, ...)` quando publicado de worker thread).
 - **Strategy** — `ALGORITHMS = {SHA1,SHA256,SHA512 → hashlib.*}`
   (`totp.py`); normalização (`upper`, `-`→`""`) num ponto só.
 - **Observer (Tk)** — `«AnelClicado»`, `after(50)`, `StringVar`
@@ -131,6 +140,17 @@ Segredos em Base32 canônico (== formato da URI e de "Ver segredo").
   se QR sem URI, `ValueError` mostra 120 chars; se vazio,
   `ValueError "Nenhum QR legível"`.
 
+### RF-02.3 Pipeline de leitura (`leitura_qr.py`, `qr.py`) [T]
+- **RF-02.3.1** `Quadro(imagem, origem)` e `ErroCaptura` como dados;
+  decodificação `ZxingHandler → OpenCVHandler → FimDaCadeia` reaproveitada
+  por câmera (ndarray) e arquivo (bytes); texto truncado em 8192.
+- **RF-02.3.2** Interpretação `OtpauthUriHandler → Base32Handler →
+  RejeicaoHandler`, teto 8192, `ValueError` em PT-BR.
+- **RF-02.3.3** `PipelineLeituraQR` devolve/publica `ResultadoLeitura`
+  sem exceções entre threads; câmera usa debounce 1,5 s + dedupe;
+  `EntregadorResultado` agenda via `root.after(0, ...)` quando há root.
+  **Aceite:** `test_leitura_qr` (9) + `test_gui` (27) verdes.
+
 ### RF-03 Câmera (`camera.py`)
 - **RF-03.1** Captura em thread daemon, fila máx. 2 (descarta
   antigos); `proximo()` não-bloqueante; `parar()` idempotente
@@ -141,6 +161,9 @@ Segredos em Base32 canônico (== formato da URI e de "Ver segredo").
   lista inválida → thread vazia + `erro` [T].
 - **RF-03.4** `iniciar(None)` mantém índice; índice fora 0–9 →
   `ValueError` antes de abrir.
+- **RF-03.5** `erro`/`encontradas` sincronizados; `parar()` aguarda o
+  encerramento real (até 3 s) e `iniciar()` não abre outra captura
+  enquanto a anterior estiver viva. [T]
 
 ### RF-04 Cofre (`cofre.py`, DPAPI Windows)
 - **RF-04.1** `salvar(lista)`: JSON{app,contas}+Base32 →
@@ -224,8 +247,8 @@ Segredos em Base32 canônico (== formato da URI e de "Ver segredo").
   Enter comporta-se como Enter; feedback ≤ 1 tick (botão 2 s);
   código oculto por padrão (anti-shoulder-surfing).
 - **RNF-06 Manutenibilidade:** sem ciclo de import; validação na
-  borda com PT-BR; `py_compile` limpo nos 8 `.py`;
-  88 testes (18+31+12+27) verdes como gate.
+  borda com PT-BR; `py_compile` limpo; 97 testes verdes como gate
+  (18+31+12+27+9).
 - **RNF-07 Compatibilidade:** RFC 6238 Anexo B + RFC 4226 §A
   bit-a-bit [T]; URIs Google/Authy/1Password (`totp`, `SHA-1`,
   padding ausente, `issuer` só-param ou só-label).
@@ -241,6 +264,7 @@ Segredos em Base32 canônico (== formato da URI e de "Ver segredo").
 | RF-04 | `cofre.Cofre/proteger/decifrar` | `test_cofre` 29 |
 | RF-05 | `cli.main/_build_account` | manual (`--watch`, flags) |
 | RF-06/07 | `gui.OpenTOTPApp/AnelProgresso/PreviewCamera` | `test_gui` 27 |
+| RF-02.3 / RF-03.5 | `leitura_qr.PipelineLeituraQR`, `qr` cadeias, `camera` sincronizada | `test_leitura_qr` (9) |
 | RNF-02/03 | `salvar` atômica, `.bak`, tetos, migração v1→v2 | `test_cofre` + `test_gui` falha-gravação |
 
 ## 7. Fora de escopo (decisões, não lacunas)

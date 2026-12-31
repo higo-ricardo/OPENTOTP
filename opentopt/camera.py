@@ -39,9 +39,11 @@ class LeitorCamera:
         self._fila: queue.Queue = queue.Queue(maxsize=2)
         self._thread: threading.Thread | None = None
         self._parar = threading.Event()
+        self._controle = threading.RLock()  # serializa iniciar/parar
+        self._estado = threading.Lock()    # protege erro e encontradas
         self.indice = 0
-        self.erro: str | None = None
-        self.encontradas: list[int] = []
+        self._erro: str | None = None
+        self._encontradas: list[int] = []
 
     # ------------------------------------------------------------------ estado
 
@@ -49,10 +51,31 @@ class LeitorCamera:
     def ativa(self) -> bool:
         return self._thread is not None and self._thread.is_alive()
 
+    @property
+    def erro(self) -> str | None:
+        with self._estado:
+            return self._erro
+
+    @erro.setter
+    def erro(self, valor: str | None) -> None:
+        with self._estado:
+            self._erro = valor
+
+    @property
+    def encontradas(self) -> list[int]:
+        with self._estado:
+            return list(self._encontradas)
+
+    @encontradas.setter
+    def encontradas(self, valor: list[int]) -> None:
+        with self._estado:
+            self._encontradas = list(valor)
+
     def consumir_erro(self) -> str | None:
         """Devolve o erro pendente uma unica vez e limpa, para a UI tratar."""
-        erro, self.erro = self.erro, None
-        return erro
+        with self._estado:
+            erro, self._erro = self._erro, None
+            return erro
 
     # ---------------------------------------------------------------- sondagem
 
@@ -106,25 +129,40 @@ class LeitorCamera:
     # ---------------------------------------------------------------- controle
 
     def iniciar(self, indice: int | None = None) -> None:
-        """Abre a camera. `indice=None` mantem a camera atual."""
+        """Abre a camera. `indice=None` mantem a camera atual.
+
+        Nunca inicia uma nova captura enquanto a anterior nao terminou: duas
+        threads disputando o mesmo dispositivo deixariam handles vazados.
+        """
         if indice is not None:
             _validar_indice(indice)
-        self.parar()
-        if indice is not None:
-            self.indice = indice
-        self.erro = None
-        self._parar.clear()
-        self._thread = threading.Thread(target=self._loop, daemon=True)
-        self._thread.start()
+        with self._controle:
+            if not self.parar():
+                self._falhar("A camera anterior ainda esta encerrando; tente novamente.")
+                return
+            if indice is not None:
+                self.indice = indice
+            self.erro = None
+            self._parar.clear()
+            self._thread = threading.Thread(target=self._loop, daemon=True)
+            self._thread.start()
 
-    def parar(self) -> None:
-        """Fecha a camera e descarta os quadros pendentes."""
+    def parar(self) -> bool:
+        """Fecha a camera e descarta os quadros pendentes.
+
+        Devolve True se a thread de captura terminou. Espera o encerramento
+        real (ate 3 s) em vez de abandonar uma thread ativa apos 1,5 s.
+        """
         self._parar.set()
-        thread = self._thread
-        if thread is not None and thread.is_alive():
-            thread.join(timeout=1.5)
-        self._thread = None
+        with self._controle:
+            thread = self._thread
+            if thread is not None and thread.is_alive():
+                thread.join(timeout=3.0)
+            encerrada = thread is None or not thread.is_alive()
+            if encerrada:
+                self._thread = None
         self._descartar_fila()
+        return encerrada
 
     def proximo(self) -> Any:
         """Quadro mais recente (numpy, em BGR) ou None se nao chegou nenhum."""
@@ -155,9 +193,16 @@ class LeitorCamera:
             )
             return
 
-        video = cv2.VideoCapture(self.indice)
+        try:
+            video = cv2.VideoCapture(self.indice)
+        except Exception as exc:
+            self._falhar(f"Nao foi possivel abrir a camera {self.indice}: {exc}")
+            return
         if not video.isOpened():
-            video.release()
+            try:
+                video.release()
+            except Exception:
+                pass
             self._falhar(self._mensagem_sem_camera())
             return
 

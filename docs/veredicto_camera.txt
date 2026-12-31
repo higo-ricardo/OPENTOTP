@@ -1,5 +1,19 @@
 veredicto_camera.txt — Plano de separação das operações de câmera/QR
-Status: AGUARDANDO APROVAÇÃO (nada implementado ainda).
+Status: EXECUTADO (2026-12-31). Gate: 97/97 testes verdes
+(88 existentes + 9 novos em tests/test_leitura_qr.py), py_compile limpo.
+
+Execução:
+- opentopt/qr.py: Quadro, ErroCaptura, ZxingHandler → OpenCVHandler →
+  FimDaCadeia, reaproveitada por read_texts e pelo quadro da câmera.
+- opentopt/leitura_qr.py: FonteCamera, FonteArquivo (20 MB, filedialog lazy),
+  OtpauthUriHandler → Base32Handler → RejeicaoHandler, ResultadoLeitura,
+  EntregadorResultado (root.after(0, ...)), PipelineLeituraQR (debounce
+  1,5 s + dedupe; erros como dados).
+- opentopt/camera.py: erro/encontradas sincronizados, parar() aguarda o
+  encerramento real, iniciar() não abre nova captura com a anterior viva.
+- opentopt/gui.py: _ler_camera, _ler_imagem e _colado_para_conta usam o
+  pipeline; fachada pública preservada.
+- docs/spec.md: RF-02.3 / RF-03.5 e RNF-06 atualizados (97 testes).
 
 Pipeline: Captura → Decodificação → Interpretação → Entrega
 Orquestração: PipelineLeituraQR (Facade + Chain of Responsibility), com

@@ -10,7 +10,6 @@ Nada e gravado em disco; a conta vive so enquanto a janela estiver aberta.
 from __future__ import annotations
 
 import base64
-import re
 import threading
 import tkinter as tk
 from tkinter import font as tkfont
@@ -19,7 +18,16 @@ from tkinter import messagebox, ttk
 from .camera import LeitorCamera
 from . import cofre as cofre_mod
 from .cofre import Cofre
-from .totp import Account, from_secret, parse_uri, seconds_remaining
+from .leitura_qr import (
+    EntregadorResultado,
+    FonteArquivo,
+    FonteCamera,
+    PipelineLeituraQR,
+    ResultadoLeitura,
+    interpretar_texto,
+)
+from .qr import ErroCaptura
+from .totp import Account, seconds_remaining
 
 REFRESH_MS = 50
 AVISO_SEGUNDOS = 5
@@ -195,10 +203,15 @@ class OpenTOTPApp:
         self.contas: list[Account] = []
         self.cofre: Cofre | None = None
         self._timer: str | None = None
-        self._ultimo_texto = ""
         self._falhas = 0
         self._sonda: threading.Thread | None = None
         self.camera = LeitorCamera()
+        # Composition Root do subsistema de leitura: captura → QR → conta → UI.
+        # O _tick roda na thread Tk, entao a entrega e sincrona (thread-safe).
+        self._fonte_camera = FonteCamera(self.camera)
+        self._entregador = EntregadorResultado()
+        self._entregador.inscrever(self._aplicar_resultado)
+        self._pipeline = PipelineLeituraQR(self._fonte_camera, entregador=self._entregador)
 
         root.title("OpenTOTP - Autenticador")
         root.configure(bg=FUNDO)
@@ -543,41 +556,36 @@ class OpenTOTPApp:
         )
 
     def _ler_camera(self) -> None:
-        """Pega o quadro mais recente, exibe e procura um QR Code nele."""
-        quadro = self.camera.proximo()
-        if quadro is None:
+        """Consome o quadro mais recente pelo pipeline (captura → decodificação → entrega)."""
+        item = self._fonte_camera.proximo()
+        if item is None:
+            return
+        if isinstance(item, ErroCaptura):
+            self._aplicar_resultado(
+                ResultadoLeitura(erro=item.mensagem, origem=item.origem)
+            )
             return
 
         try:
-            import cv2
-            import zxingcpp
-        except ImportError:
-            self.preview.mensagem("Faltam dependencias para ler a camera.")
-            self.camera.parar()
-            return
+            self.preview.mostrar(item.imagem)
+        except (ImportError, RuntimeError, ValueError, AttributeError):
+            # Preview e auxiliar: falha ao desenhar nao impede decodificar o QR.
+            pass
+        self._pipeline.processar_quadro(item)
 
-        self.preview.mostrar(quadro)
-
-        try:
-            cinza = cv2.cvtColor(quadro, cv2.COLOR_BGR2GRAY)
-            achados = zxingcpp.read_barcodes(cinza)
-        except Exception:
-            return
-
-        for achado in achados:
-            texto = (achado.text or "").strip()
-            if not texto.lower().startswith("otpauth://"):
-                continue
-            if texto != self._ultimo_texto:
-                self._ultimo_texto = texto
-                try:
-                    conta = parse_uri(texto)
-                except ValueError as exc:
-                    self._avisar(str(exc))
-                    return
+    def _aplicar_resultado(self, resultado: ResultadoLeitura) -> None:
+        """Observer do pipeline: entrega a conta ou degrada avisando na UI."""
+        if resultado.conta is not None:
+            if resultado.origem == "camera":
                 self._desligar_camera()
-                self._anunciar_entrada(conta, "camera")
-                return
+            self._anunciar_entrada(
+                resultado.conta, resultado.origem or "codigo colado"
+            )
+        elif resultado.erro:
+            if resultado.origem == "camera":
+                self._erro_camera(resultado.erro)
+            else:
+                self._avisar(f"Nao foi possivel ler a imagem: {resultado.erro}")
 
     # ------------------------------------------------------------------ acoes
 
@@ -590,21 +598,8 @@ class OpenTOTPApp:
         self._avisar(mensagem or f"{conta.label} pronta.")
 
     def _colado_para_conta(self, texto: str) -> Account:
-        """Converte o texto colado em conta, aceitando URI ou Base32."""
-        if not isinstance(texto, str):
-            raise ValueError("Texto colado invalido.")
-        texto = texto.strip()
-        # BUG corrigido: colar de MBs alocava tudo de uma vez; limite honesto.
-        if len(texto) > 8192:
-            raise ValueError("Texto colado longo demais (maximo 8192 caracteres).")
-        if texto.lower().startswith("otpauth://"):
-            return parse_uri(texto)
-        if re.fullmatch(r"[A-Za-z2-7][A-Za-z2-7 \-=\s]*", texto):
-            return from_secret(texto)
-        raise ValueError(
-            "Isso nao parece uma URI otpauth:// nem um segredo Base32 "
-            "(letras A-Z e numeros 2-7)."
-        )
+        """Converte o texto colado em conta pela cadeia URI → Base32 → rejeicao."""
+        return interpretar_texto(texto)
 
     def _colar(self) -> None:
         texto = self.entrada.get("1.0", "end").strip()
@@ -784,28 +779,11 @@ class OpenTOTPApp:
             pass
 
     def _ler_imagem(self) -> None:
-        """Le QR Code de um print/arquivo (quem nao tem camera usa isto)."""
-        from tkinter import filedialog
-        from . import qr as qr_mod
-        caminho = filedialog.askopenfilename(
-            parent=self.root,
-            title="Escolher imagem com QR Code",
-            filetypes=[("Imagens", "*.png *.jpg *.jpeg *.bmp *.webp"), ("Todos", "*.*")],
-        )
-        if not caminho:
+        """Le QR Code de um print/arquivo pelo pipeline (filedialog lazy)."""
+        fonte = FonteArquivo.escolher(parent=self.root)
+        if fonte is None:
             return
-        try:
-            texto = qr_mod.read_otpauth_text(caminho)
-        except (ValueError, FileNotFoundError, OSError, RuntimeError) as exc:
-            self._avisar(f"Nao foi possivel ler a imagem: {exc}")
-            return
-        try:
-            conta = parse_uri(texto)
-        except ValueError as exc:
-            self._avisar(str(exc))
-            return
-        self._desligar_camera()
-        self._anunciar_entrada(conta, "imagem")
+        self._pipeline.processar(fonte)
 
     def _limpar_clipboard_apos(self, codigo: str, ms: int = 30000) -> None:
         def _limpar() -> None:
@@ -844,7 +822,7 @@ class OpenTOTPApp:
 
     def _limpar(self) -> None:
         self.conta = None
-        self._ultimo_texto = ""
+        self._pipeline.reiniciar_debounce()
         self.lbl_issuer.config(text="Nenhuma conta")
         self.lbl_conta.config(text="leia um QR Code ou cole um codigo")
         self.lbl_meta.config(text="")
